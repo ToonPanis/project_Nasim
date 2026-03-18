@@ -1,0 +1,67 @@
+<%- include('../layout/header', { title: 'Afrekenen' }) %>
+
+<h1 class="mb-4">Afrekenen</h1>
+
+<div class="alert alert-info">
+  Betaling komt later (PayPal, …). Je plaatst nu een bestelling en we bevestigen via e-mail.
+</div>
+
+<form method="POST" action="/checkout">
+    <input type="hidden" name="cartJSON" id="cartJSON">
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Naam en voornaam</label>
+      <input class="form-control" name="fullName" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">E-mail</label>
+      <input class="form-control" name="email" type="email" required>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Telefoon</label>
+      <input class="form-control" name="phone" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Land</label>
+      <input class="form-control" name="country" value="België" required>
+    </div>
+
+    <div class="col-md-8 mb-3">
+      <label class="form-label">Adres</label>
+      <input class="form-control" name="address1" required>
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Bus/Appartement</label>
+      <input class="form-control" name="address2">
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Postcode</label>
+      <input class="form-control" name="postalCode" required>
+    </div>
+    <div class="col-md-8 mb-3">
+      <label class="form-label">Stad</label>
+      <input class="form-control" name="city" required>
+    </div>
+
+    <div class="col-12 mb-3">
+      <label class="form-label">Opmerkingen (optioneel)</label>
+      <textarea class="form-control" name="notes" rows="3"></textarea>
+    </div>
+  </div>
+
+  <button class="btn btn-beige">Bestelling plaatsen</button>
+ 
+  
+
+
+</form>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  if (!cart.length) location.href = "/cart";
+  document.getElementById("cartJSON").value = JSON.stringify(cart);
+</script>
+
+<%- include('../layout/footer') %>

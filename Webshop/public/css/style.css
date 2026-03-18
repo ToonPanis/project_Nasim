@@ -1,0 +1,49 @@
+body {
+background-color: #f8f9fa;
+}
+
+
+.card {
+border: none;
+box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+
+.card:hover {
+transform: translateY(-4px);
+transition: .2s ease;
+}
+
+
+.badge-sale {
+position: absolute;
+top: 10px;
+right: 10px;
+}
+
+.badge-beige {
+  background-color: #D6C4A8; /* iets donkerder beige */
+  color: #000;
+  font-weight: 600;
+}
+
+.badge-sale {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.btn-beige {
+  background-color: #E7D8C3;
+  color: #000;
+  border: 1px solid #E7D8C3;
+  transition: all 0.2s ease;
+}
+
+.btn-beige:hover {
+  background-color: #fff;
+  color: #000;
+  border-color: #E7D8C3;
+}
+
+

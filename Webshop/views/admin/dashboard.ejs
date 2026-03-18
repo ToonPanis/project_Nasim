@@ -1,0 +1,68 @@
+<%- include('../layout/header', { title: 'Admin' }) %>
+
+<h2>Admin</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <h4>Categorie toevoegen</h4>
+    <form method="POST" action="/admin/categories" class="mb-4">
+      <input name="name" class="form-control mb-2" placeholder="Categorie naam" required>
+      <button class="btn btn-beige">Toevoegen</button>
+    </form>
+
+    <h4>Categorieën</h4>
+    <ul class="list-group">
+      <% categories.forEach(c => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span><%= c.name %> (<%= c.slug %>)</span>
+          <form method="POST" action="/admin/categories/delete/<%= c._id %>">
+            <button class="btn btn-sm btn-danger">❌</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="col-md-6">
+    <h4>Product toevoegen</h4>
+    <form method="POST" action="/admin/products" class="mb-4" enctype="multipart/form-data">
+      <input name="name" class="form-control mb-2" placeholder="Naam" required>
+      <input name="price" class="form-control mb-2" placeholder="Prijs" required>
+      <input name="sale" class="form-control mb-2" placeholder="Sale (%)">
+      <input type="file" name="image" class="form-control mb-2" accept="image/*">
+
+      <select name="categoryId" class="form-control mb-2" required>
+        <option value="">Selecteer categorie</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c._id %>"><%= c.name %></option>
+        <% }) %>
+      </select>
+
+      <button class="btn btn-beige">Toevoegen</button>
+    </form>
+
+    <h4>Producten</h4>
+    <ul class="list-group">
+  <% products.forEach(p => { %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <img
+          src="<%= p.imageUrl || '/images/placeholder.jpg' %>"
+          class="img-fluid rounded"
+          alt="<%= p.name %>"
+          style="width:60px;height:60px;object-fit:cover;"
+        >
+        <span><%= p.name %> — €<%= p.price %> — <%= p.category?.name || '' %></span>
+      </div>
+
+      <form method="POST" action="/admin/products/delete/<%= p._id %>">
+        <button class="btn btn-sm btn-danger">❌</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+
+  </div>
+</div>
+
+<%- include('../layout/footer') %>

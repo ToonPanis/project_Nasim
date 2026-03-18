@@ -1,0 +1,35 @@
+<%- include('../layout/header', { title: product.name }) %>
+
+<div class="row">
+  <div class="col-md-6">
+    <img
+  src="<%= product.imageUrl && product.imageUrl.length ? product.imageUrl : '/images/placeholder.jpg' %>"
+  class="img-fluid rounded"
+  alt="<%= product.name %>">
+
+  </div>
+
+  <div class="col-md-6">
+    <h1><%= product.name %></h1>
+    <% if (product.sale > 0) { %>
+      <p class="text-danger fw-bold">SALE! <%= product.sale %>% korting</p>
+    <% } %>
+    <p class="fw-bold">Prijs: €<%= product.price %></p>
+    <p class="text-muted">Categorie: <%= product.category?.name || '' %></p>
+
+    <button class="btn btn-beige w-100 add-to-cart" data-product='<%- JSON.stringify(product) %>'>
+      Toevoegen aan winkelmand
+    </button>
+
+    <script>
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const product = JSON.parse(btn.dataset.product);
+          addToCart(product);
+        });
+      });
+    </script>
+  </div>
+</div>
+
+<%- include('../layout/footer') %>

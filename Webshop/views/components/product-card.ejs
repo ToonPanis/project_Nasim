@@ -1,0 +1,21 @@
+<div class="col-md-3 mb-4">
+  <div class="card position-relative">
+    <% if (product.sale) { %>
+      <span class="badge badge-sale badge-beige">-<%= product.sale %>%</span>
+    <% } %>
+
+    <div class="card-body">
+     <img
+        src="<%= product.imageUrl && product.imageUrl.length ? product.imageUrl : '/images/placeholder.jpg' %>"
+        class="img-fluid rounded"
+        alt="<%= product.name %>">
+
+      <h6 class="fw-bold"><%= product.name %></h6>
+      <p class="text-muted mb-1"><%= product.category?.name || '' %></p>
+      <p class="fw-bold">€<%= product.price %></p>
+      <a href="/products/<%= product._id %>" class="btn w-100 mt-2" style="background-color:#E7D8C3;border:1px solid #E7D8C3;">
+        Bekijk
+      </a>
+    </div>
+  </div>
+</div>

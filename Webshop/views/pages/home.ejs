@@ -1,0 +1,79 @@
+<%- include('../layout/header', { title: 'Home' }) %>
+
+<!-- Hero / Welkom -->
+<section class="text-center py-5 mb-5" style="background-color:#F5EFE6;border-radius:12px;">
+  <h1 class="fw-bold mb-3">Welkom bij onze Webshop</h1>
+  <p class="lead mb-4">
+    Ontdek zorgvuldig geselecteerde producten, met oog voor kwaliteit,
+    eenvoud en stijl. Shop makkelijk, snel en veilig.
+  </p>
+  <a href="/products" class="btn btn-beige px-4 py-2">Bekijk alle producten</a>
+</section>
+
+<!-- USP / Waarom wij -->
+<section class="mb-5">
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <h5 class="fw-bold">🚚 Snelle levering</h5>
+      <p class="text-muted">
+        Bestel vandaag en wij zorgen voor een snelle en betrouwbare verzending.
+      </p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h5 class="fw-bold">⭐ Kwaliteit gegarandeerd</h5>
+      <p class="text-muted">
+        Al onze producten zijn zorgvuldig geselecteerd en getest.
+      </p>
+    </div>
+    <div class="col-md-4 mb-3">
+      <h5 class="fw-bold">💬 Persoonlijke service</h5>
+      <p class="text-muted">
+        Vragen? We staan altijd klaar om je te helpen.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Uitgelichte producten -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">Uitgelichte producten</h3>
+    <a href="/products" class="text-decoration-none">Bekijk alles →</a>
+  </div>
+
+  <% if (featured.length === 0) { %>
+    <p class="text-muted">Nog geen producten toegevoegd.</p>
+  <% } else { %>
+    <div class="row">
+      <% featured.forEach(p => { %>
+        <%- include('../components/product-card', { product: p }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<!-- Acties / Sales -->
+<section class="mb-5">
+  <h3 class="fw-bold mb-3">Acties & Kortingen</h3>
+
+  <% if (sales.length === 0) { %>
+    <p class="text-muted">Momenteel zijn er geen acties.</p>
+  <% } else { %>
+    <div class="row">
+      <% sales.forEach(p => { %>
+        <%- include('../components/product-card', { product: p }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<!-- Call to action -->
+<section class="text-center py-5" style="background-color:#E7D8C3;border-radius:12px;">
+  <h3 class="fw-bold mb-3">Klaar om te shoppen?</h3>
+  <p class="mb-4">
+    Neem een kijkje in ons volledige aanbod en vind wat perfect bij jou past.
+  </p>
+  <a href="/categories" class="btn btn-dark px-4 py-2">Ontdek categorieën</a>
+</section>
+
+<%- include('../layout/footer') %>

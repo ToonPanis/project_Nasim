@@ -1,0 +1,33 @@
+<%- include('../layout/header', { title: 'Bestelling geplaatst' }) %>
+
+<h1 class="mb-3">✅ Bedankt! Je bestelling is geplaatst.</h1>
+<p>Bestelnummer: <strong><%= orderId %></strong></p>
+<p>We hebben een bevestiging gestuurd naar: <strong><%= email %></strong></p>
+
+<div class="alert alert-secondary mt-4">
+  Je kan nu het winkelmandje leegmaken. (Dit gebeurt automatisch.)
+</div>
+
+<a class="btn btn-dark mt-3" href="/orders/<%= orderId %>/invoice.pdf">
+  Download bestelbon (PDF)
+</a>
+
+<script>
+  // 🧹 winkelmandje leegmaken na succesvolle bestelling
+  localStorage.removeItem('cart');
+
+  // update cart counter indien aanwezig
+  if (typeof updateCartCount === "function") {
+    updateCartCount();
+  }
+</script>
+
+<script>
+  localStorage.removeItem('cart');
+  if (typeof updateCartCount === "function") updateCartCount();
+</script>
+
+
+<a class="btn btn-dark" href="/products">Verder shoppen</a>
+
+<%- include('../layout/footer') %>

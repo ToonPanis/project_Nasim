@@ -1,0 +1,95 @@
+<%- include('../layout/header', { title: 'Winkelmand' }) %>
+
+<h1 class="mb-4">🛒 Winkelmand</h1>
+
+<div id="cart-items"></div>
+
+<div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2">
+  <h4>Totaal: €<span id="cart-total">0.00</span></h4>
+
+  <div class="d-flex gap-2">
+    <a href="/checkout" id="checkout-btn" class="btn btn-beige">Afrekenen</a>
+    <button class="btn btn-danger" onclick="clearCart()">Winkelmand leegmaken</button>
+  </div>
+</div>
+
+<script>
+  function safeUpdateCartCount() {
+    if (typeof updateCartCount === "function") updateCartCount();
+  }
+
+  function getUnitPrice(p) {
+    const price = Number(p.price) || 0;
+    const sale = Number(p.sale) || 0;
+    const discounted = sale > 0 ? price * (1 - sale / 100) : price;
+    return Math.max(0, discounted);
+  }
+
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const container = document.getElementById('cart-items');
+  const totalEl = document.getElementById('cart-total');
+  const checkoutBtn = document.getElementById('checkout-btn');
+
+  function setCheckoutEnabled(enabled) {
+    if (!checkoutBtn) return;
+    checkoutBtn.style.pointerEvents = enabled ? 'auto' : 'none';
+    checkoutBtn.style.opacity = enabled ? '1' : '0.5';
+  }
+
+  function renderCart() {
+    container.innerHTML = '';
+    let total = 0;
+
+    if (!Array.isArray(cart) || cart.length === 0) {
+      container.innerHTML = '<p>Je winkelmand is leeg.</p>';
+      totalEl.innerText = '0.00';
+      setCheckoutEnabled(false);
+      return;
+    }
+
+    cart.forEach((p, index) => {
+      const qty = Number(p.quantity) || 1;
+      const unit = getUnitPrice(p);
+      const subtotal = unit * qty;
+      total += subtotal;
+
+      container.innerHTML += `
+        <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+          <div>
+            <strong>${p.name || 'Onbekend product'}</strong><br>
+            ${Number(p.sale) > 0 ? `<small class="text-danger">-${p.sale}% korting</small><br>` : ``}
+            €${unit.toFixed(2)} × ${qty}
+            ${Number(p.sale) > 0 ? `<br><small class="text-muted text-decoration-line-through">€${Number(p.price).toFixed(2)}</small>` : ``}
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <div>€${subtotal.toFixed(2)}</div>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${index})">❌</button>
+          </div>
+        </div>
+      `;
+    });
+
+    totalEl.innerText = total.toFixed(2);
+    setCheckoutEnabled(true);
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+    safeUpdateCartCount();
+  }
+
+  function clearCart() {
+    if (!confirm('Weet je zeker dat je de winkelmand wilt leegmaken?')) return;
+    cart = [];
+    localStorage.removeItem('cart');
+    renderCart();
+    safeUpdateCartCount();
+  }
+
+  renderCart();
+</script>
+
+<%- include('../layout/footer') %>

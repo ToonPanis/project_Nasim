@@ -1,0 +1,10 @@
+<%- include('../layout/header', { title: category }) %>
+
+<h1><%= category %></h1>
+<div class="row">
+  <% products.forEach(p => { %>
+    <%- include('../components/product-card', { product: p }) %>
+  <% }) %>
+</div>
+
+<%- include('../layout/footer') %>
